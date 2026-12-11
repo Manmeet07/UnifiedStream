@@ -13,7 +13,7 @@ import kotlinx.coroutines.runBlocking
  * The upstream CineStream plugin entry point is excluded to avoid a second plugin class.
  */
 object CineStreamRegistrar {
-    fun register(plugin: Plugin, context: Context) {
+    fun register(plugin: Plugin) {
         runBlocking { init() }
         Settings.initSeenProviders()
 
