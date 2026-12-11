@@ -1,19 +1,25 @@
-# TV performance requirements
+# Android TV performance requirements
 
-UnifiedStream is a network-light extension, not a background service.
+- Do no network work while the plugin is being registered.
+- Instantiate provider adapters lazily on search.
+- Keep provider search concurrency at four by default and never above eight.
+- Apply an eight-second timeout to each provider search and isolate provider failures.
+- Do not start background polling, automatic refresh, animations or media downloads.
+- Fetch detail metadata only after a user selects a result.
+- Resolve a single direct stream only after playback is requested.
+- Avoid retaining raw HTML or large API payloads after parsing.
 
-- Provider adapters are initialised lazily; no provider scraping at plugin startup.
-- Search concurrency is bounded (default 4, hard maximum 8).
-- Each provider request has a timeout and isolated failure handling.
-- Search results are reduced to small metadata objects; raw response bodies are not retained.
-- No polling, analytics loop, auto-refresh, or background prefetch.
-- Posters are handed to CloudStream as URLs; the extension does not download or resize images.
-- Playback URLs are resolved only after the user selects a result.
-- Live TV remains a separate content category and is not queried during movie/series searches.
+## Current proof of concept
 
-Performance checks before release:
-1. Cold-start and idle memory on Android TV.
-2. Search latency with 1, 4, and 8 enabled adapters.
-3. Memory after repeated searches.
-4. D-pad navigation while search results populate.
-5. Slow/offline provider behaviour.
+The first adapter searches only Internet Archive's Prelinger collection and filters by per-item Public Domain/CC0 license metadata. It returns compact search records, then fetches metadata and selects one MP4 only when the title is opened.
+
+## TV test checklist
+
+- [ ] Install and launch on Android TV.
+- [ ] Confirm plugin registration makes no network requests.
+- [ ] Search a known Prelinger title and confirm only explicitly licensed items appear.
+- [ ] Open a result and confirm detail metadata loads.
+- [ ] Play the selected MP4 and test seeking/resume.
+- [ ] Confirm an item without an accepted license is rejected.
+- [ ] Confirm a failed provider request does not crash CloudStream.
+- [ ] Measure search latency and memory use on a low-end TV device.
