@@ -58,7 +58,7 @@ subprojects {
     }
 
     dependencies {
-        add("implementation", "com.github.recloudstream.cloudstream:library:-SNAPSHOT")
+        add("cloudstream", "com.lagradost:cloudstream3:pre-release")
         add("implementation", kotlin("stdlib"))
         add("implementation", "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
         add("implementation", "com.github.Blatzar:NiceHttp:0.4.11")
