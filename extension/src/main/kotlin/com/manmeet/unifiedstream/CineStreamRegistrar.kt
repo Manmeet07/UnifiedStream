@@ -20,10 +20,10 @@ object CineStreamRegistrar {
         if (getKey<Boolean>(Settings.PROVIDER_CINESTREAM) ?: true) {
             plugin.registerMainAPI(CineStreamProvider())
         }
-        if (getKey<Boolean>(Settings.PROVIDER_SIMKL) ?: true) {
+        if (BuildConfig.SIMKL_API.isNotBlank() && (getKey<Boolean>(Settings.PROVIDER_SIMKL) ?: true)) {
             plugin.registerMainAPI(CineSimklProvider())
         }
-        if (getKey<Boolean>(Settings.PROVIDER_TMDB) ?: true) {
+        if (BuildConfig.TMDB_KEY.isNotBlank() && (getKey<Boolean>(Settings.PROVIDER_TMDB) ?: true)) {
             plugin.registerMainAPI(CineTmdbProvider())
         }
 
