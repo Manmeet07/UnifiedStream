@@ -19,6 +19,7 @@ class SearchCoordinator(
         query: String,
         adapters: List<ProviderAdapter>
     ): List<UnifiedSearchResult> = coroutineScope {
+        if (!config.enabled || query.isBlank() || adapters.isEmpty()) return@coroutineScope emptyList()
         val semaphore = Semaphore(config.maxConcurrentRequests)
 
         val batches = adapters.map { adapter ->
