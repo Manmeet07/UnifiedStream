@@ -40,19 +40,19 @@ jobs:
         working-directory: src
         run: gradle make makePluginsJson --no-daemon
 
-      - name: Publish generated package and catalogue
+      - name: Publish extension package and its private source index
         run: |
           cp src/extension/build/*.cs3 builds/
-          cp src/build/plugins.json builds/plugins.json
+          cp src/build/plugins.json builds/unifiedstream-plugin.json
           cd builds
           git config user.email "actions@github.com"
           git config user.name "GitHub Actions"
-          git add '*.cs3' plugins.json
+          git add '*.cs3' unifiedstream-plugin.json
           if ! git diff --cached --quiet; then
-            git commit -m "Publish UnifiedStream extension"
+            git commit -m "Publish UnifiedStream extension package"
             git push origin builds
           else
-            echo "No extension catalogue changes to publish"
+            echo "No extension package changes to publish"
           fi
 
       - name: Upload package backup
