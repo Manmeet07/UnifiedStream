@@ -6,3 +6,7 @@ cloudstream {
     status = 3
     tvTypes = listOf("Movie")
 }
+
+dependencies {
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
+}
