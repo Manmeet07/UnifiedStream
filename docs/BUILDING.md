@@ -4,10 +4,10 @@ The extension build is intentionally manual-only.
 
 ## Build locally
 
-Use JDK 17 and let the checked-in Gradle wrapper select Gradle 9.3.1:
+Use JDK 17 and Gradle 9.3.1 (the repository does not include a Gradle wrapper script):
 
 ```bash
-./gradlew make makePluginsJson --no-daemon
+gradle make makePluginsJson --no-daemon
 ```
 
 The CineStream source is a pinned Git submodule. Clone with submodules enabled:
