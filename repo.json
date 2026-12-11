@@ -1,10 +1,9 @@
 {
   "name": "UnifiedStream",
-  "description": "UnifiedStream extensions plus aggregated Entertainment and Live TV catalogues.",
+  "description": "One-stop CloudStream catalogue: movies, series, anime, Asian drama and live TV sources.",
+  "iconUrl": "https://avatars.githubusercontent.com/u/87982582?v=4",
   "manifestVersion": 2,
   "pluginLists": [
-    "https://raw.githubusercontent.com/Manmeet07/UnifiedStream/builds/plugins.json",
-    "https://raw.githubusercontent.com/Manmeet07/UnifiedStream/builds/entertainment/plugins.json",
-    "https://raw.githubusercontent.com/Manmeet07/UnifiedStream/builds/live-tv/plugins.json"
+    "https://raw.githubusercontent.com/Manmeet07/UnifiedStream/builds/plugins.json"
   ]
 }
