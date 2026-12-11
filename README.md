@@ -40,7 +40,10 @@ Optional values may be supplied as environment variables or Gradle properties:
 - `MOVIEBLAST_API`
 - `MOVIEBLAST_KEY`
 
-Do not commit API keys or tokens. For CI, configure them as repository Actions secrets. Missing keys default to empty; TMDB and Simkl APIs are skipped until configured.
+Do not commit API keys or tokens. For CI, configure permitted public-client keys as repository Actions secrets. Missing keys default to empty; TMDB and Simkl APIs are skipped until configured.
+
+**Credential warning:** values supplied through GitHub Actions secrets are embedded into the compiled `.cs3` package as BuildConfig constants. GitHub Secrets prevent them from being committed to source, but do not hide them from people who obtain the package. Only use API keys/tokens that their provider permits for public client-side distribution. Never use personal session tokens, account passwords, or private credentials; leave sensitive values blank.
+
 
 See [docs/BUILDING.md](docs/BUILDING.md), [docs/CINESTREAM_MIGRATION.md](docs/CINESTREAM_MIGRATION.md), and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
