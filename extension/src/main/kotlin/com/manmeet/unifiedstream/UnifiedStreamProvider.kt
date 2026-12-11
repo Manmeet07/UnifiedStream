@@ -1,9 +1,12 @@
 package com.manmeet.unifiedstream
 
 import com.lagradost.cloudstream3.MainAPI
-import com.lagradost.cloudstream3.MovieSearchResponse
 import com.lagradost.cloudstream3.SearchResponse
 import com.lagradost.cloudstream3.TvType
+import com.lagradost.cloudstream3.newAnimeSearchResponse
+import com.lagradost.cloudstream3.newLiveSearchResponse
+import com.lagradost.cloudstream3.newMovieSearchResponse
+import com.lagradost.cloudstream3.newTvSeriesSearchResponse
 import com.manmeet.unifiedstream.core.ContentCategory
 import com.manmeet.unifiedstream.core.ProviderAdapter
 import com.manmeet.unifiedstream.core.ProviderConfig
@@ -42,15 +45,22 @@ class UnifiedStreamProvider : MainAPI() {
                 ContentCategory.LIVE_TV -> TvType.Live
             }
 
-            MovieSearchResponse(
-                result.title,
-                result.url,
-                name,
-                type,
-                result.posterUrl,
-                result.year,
-                null
-            )
+            when (result.category) {
+                ContentCategory.MOVIE -> newMovieSearchResponse(result.title, result.url, type) {
+                    posterUrl = result.posterUrl
+                    year = result.year
+                }
+                ContentCategory.SERIES, ContentCategory.ASIAN_DRAMA ->
+                    newTvSeriesSearchResponse(result.title, result.url, type) {
+                        posterUrl = result.posterUrl
+                    }
+                ContentCategory.ANIME -> newAnimeSearchResponse(result.title, result.url, type) {
+                    posterUrl = result.posterUrl
+                }
+                ContentCategory.LIVE_TV -> newLiveSearchResponse(result.title, result.url, type) {
+                    posterUrl = result.posterUrl
+                }
+            }
         }
     }
 }
