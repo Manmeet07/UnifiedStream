@@ -48,7 +48,7 @@ subprojects {
     }
 
     dependencies {
-        add("apk", "com.lagradost:cloudstream3:pre-release")
+        add("cloudstream", "com.lagradost:cloudstream3:pre-release")
         add("implementation", kotlin("stdlib"))
         add("implementation", "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
     }
