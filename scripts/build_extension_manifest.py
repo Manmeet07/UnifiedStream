@@ -10,7 +10,7 @@ output = Path(sys.argv[2])
 data = package.read_bytes()
 entry = {
     "url": "https://raw.githubusercontent.com/Manmeet07/UnifiedStream/refs/heads/extension-releases/UnifiedStream.cs3",
-    "status": 3,
+    "status": 1,
     "version": 1,
     "name": "UnifiedStream",
     "internalName": "UnifiedStream",
