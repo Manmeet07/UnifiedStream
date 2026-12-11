@@ -32,6 +32,11 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
 
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
+
       - name: Build extension and generate native CloudStream catalogue
         working-directory: src
         env:
@@ -41,7 +46,7 @@ jobs:
           MOVIEBLAST_TOKEN: ${{ secrets.MOVIEBLAST_TOKEN }}
           MOVIEBLAST_API: ${{ secrets.MOVIEBLAST_API }}
           MOVIEBLAST_KEY: ${{ secrets.MOVIEBLAST_KEY }}
-        run: ./gradlew make makePluginsJson --no-daemon
+        run: gradle make makePluginsJson --no-daemon
 
       - name: Publish extension package and its private source index
         run: |
