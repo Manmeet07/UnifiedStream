@@ -36,6 +36,9 @@ The following optional GitHub Actions secrets can be configured in the repositor
 
 Without `TMDB_KEY` or `SIMKL_API`, the respective API provider is not registered. The extension should still be buildable with blank values, but this must be confirmed by CI.
 
+**Credential warning:** values supplied through GitHub Actions secrets are embedded into the compiled `.cs3` package as BuildConfig constants. GitHub Secrets prevent them from being committed to source, but do not hide them from people who obtain the package. Only use API keys/tokens that their provider permits for public client-side distribution. Never use personal session tokens, account passwords, or private credentials; leave sensitive values blank.
+
+
 ## Licensing
 
 CineStream is stated by its upstream README to be GPL-3.0-or-later. Keep the submodule pinned, retain its source notices, and meet corresponding-source obligations when distributing the derivative package. See `THIRD_PARTY_NOTICES.md`.
