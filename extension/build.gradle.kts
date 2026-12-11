@@ -23,8 +23,8 @@ android {
 
     sourceSets {
         getByName("main") {
-            java.srcDir("../vendor/CSX/CineStream/src/main/kotlin")
-            java.exclude("com/megix/CineStream.kt")
+            kotlin.directories += "../vendor/CSX/CineStream/src/main/kotlin"
+            kotlin.exclude("**/CineStream.kt")
             manifest.srcFile("../vendor/CSX/CineStream/src/main/AndroidManifest.xml")
         }
     }
