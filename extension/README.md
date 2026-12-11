@@ -1,7 +1,14 @@
-# UnifiedStream extension core
+# UnifiedStream extension
 
-This directory contains the Kotlin runtime core scaffold. It is intentionally separate from the existing JSON catalogue aggregator.
+This module is the CloudStream plugin entry point and the home of the lightweight provider aggregation core.
 
-The adapter contract, bounded search coordinator, lightweight result model, and deduplicator are in place. CloudStream API wiring and the Gradle build configuration are the next integration task; this scaffold is not yet a buildable/installable plugin.
+## Current state
 
-See [architecture](../../docs/ARCHITECTURE.md) and [TV performance requirements](../../docs/TV_PERFORMANCE.md).
+- CloudStream plugin registration is wired through `UnifiedStreamPlugin` and `UnifiedStreamProvider`.
+- The provider advertises movie, series, anime, Asian drama and live-TV types.
+- The provider intentionally returns no search results until real, reviewed provider adapters are integrated. No placeholder sources or fabricated playback links are included.
+- Provider concurrency and result normalization live under `src/main/kotlin/com/manmeet/unifiedstream/core`.
+
+## Build
+
+The project uses the official CloudStream Gradle plugin and CloudStream pre-release API stubs. Run the Gradle `build` task with JDK 17 or newer. The GitHub Actions build workflow will provide the first compilation proof; this source tree has not yet been compiled locally.
