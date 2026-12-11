@@ -60,6 +60,7 @@ subprojects {
     dependencies {
         add("implementation", "com.github.recloudstream.cloudstream:library:-SNAPSHOT")
         add("implementation", kotlin("stdlib"))
+        add("implementation", "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
         add("implementation", "com.github.Blatzar:NiceHttp:0.4.11")
         add("implementation", "com.fasterxml.jackson.module:jackson-module-kotlin:2.13.1")
         add("implementation", "org.jsoup:jsoup:1.18.3")
