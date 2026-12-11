@@ -41,6 +41,12 @@ subprojects {
         }
     }
 
+    tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+        kotlinOptions {
+            jvmTarget = "17"
+        }
+    }
+
     dependencies {
         add("apk", "com.lagradost:cloudstream3:pre-release")
         add("implementation", kotlin("stdlib"))
