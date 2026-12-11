@@ -1,0 +1,20 @@
+[
+    {
+        "fileHash": "sha256-3c3f64a67936e760d944d40e91084a6b69f961fad4f6cffdf97e2c2cbd50b847",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Manmeet07/UnifiedStream",
+        "fileSize": 24940,
+        "status": 1,
+        "authors": [
+            "Manmeet Singh"
+        ],
+        "tvTypes": [
+            "Movie"
+        ],
+        "version": 1,
+        "internalName": "extension",
+        "description": "Lightweight multi-provider CloudStream extension. First source: license-filtered Prelinger public-domain films.",
+        "url": "https://raw.githubusercontent.com/Manmeet07/UnifiedStream/builds/extension.cs3",
+        "name": "extension"
+    }
+]
