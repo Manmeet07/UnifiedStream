@@ -1,0 +1,4 @@
+[submodule "vendor/CSX"]
+	path = vendor/CSX
+	url = https://github.com/SaurabhKaperwan/CSX.git
+	branch = master
