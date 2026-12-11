@@ -1,7 +1,6 @@
 {
   "name": "UnifiedStream",
   "description": "UnifiedStream extensions plus aggregated Entertainment and Live TV catalogues.",
-  "iconUrl": "https://raw.githubusercontent.com/Manmeet07/UnifiedStream/main/icon.png",
   "manifestVersion": 2,
   "pluginLists": [
     "https://raw.githubusercontent.com/Manmeet07/UnifiedStream/builds/plugins.json",
