@@ -1,0 +1,9 @@
+{
+  "name": "UnifiedStream",
+  "description": "Unified CloudStream catalogues: Entertainment and Live TV.",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/UnifiedStream/refs/heads/builds/entertainment/plugins.json",
+    "https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/UnifiedStream/refs/heads/builds/live-tv/plugins.json"
+  ]
+}
