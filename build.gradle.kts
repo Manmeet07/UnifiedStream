@@ -1,4 +1,4 @@
-import com.android.build.gradle.BaseExtension
+import com.android.build.api.dsl.LibraryExtension
 import com.lagradost.cloudstream3.gradle.CloudstreamExtension
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
@@ -10,9 +10,9 @@ buildscript {
         maven("https://jitpack.io")
     }
     dependencies {
-        classpath("com.android.tools.build:gradle:8.7.3")
-        classpath("com.github.recloudstream:gradle:-SNAPSHOT")
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.0")
+        classpath("com.android.tools.build:gradle:9.1.0")
+        classpath("com.github.recloudstream:gradle:81b1d424d2")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.20")
     }
 }
 
@@ -31,14 +31,14 @@ subprojects {
 
     extensions.configure<CloudstreamExtension>("cloudstream") {
         setRepo("Manmeet07/UnifiedStream")
+        authors = listOf("Manmeet Singh", "megix")
     }
 
-    extensions.configure<BaseExtension>("android") {
-        namespace = "com.manmeet.unifiedstream"
+    extensions.configure<LibraryExtension>("android") {
+        namespace = "com.megix"
+        compileSdk = 36
         defaultConfig {
             minSdk = 21
-            compileSdkVersion(35)
-            targetSdk = 35
         }
         compileOptions {
             sourceCompatibility = JavaVersion.VERSION_1_8
@@ -60,9 +60,14 @@ subprojects {
     dependencies {
         add("cloudstream", "com.lagradost:cloudstream3:pre-release")
         add("implementation", kotlin("stdlib"))
-        add("implementation", "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
-        add("implementation", "com.github.Blatzar:NiceHttp:0.4.11")
+        add("implementation", "com.github.Blatzar:NiceHttp:0.4.18")
+        add("implementation", "org.jsoup:jsoup:1.22.2")
         add("implementation", "com.fasterxml.jackson.module:jackson-module-kotlin:2.13.1")
-        add("implementation", "org.jsoup:jsoup:1.18.3")
+        add("implementation", "com.squareup.okhttp3:okhttp:4.12.0")
+        add("implementation", "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+        add("implementation", "org.mozilla:rhino:1.8.1")
+        add("implementation", "androidx.annotation:annotation:1.10.0")
+        add("implementation", "androidx.browser:browser:1.8.0")
+        add("implementation", "org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.0")
     }
 }
