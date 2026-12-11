@@ -1,0 +1,35 @@
+name: Sync UnifiedStream catalogues
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "sources.json"
+      - "scripts/**"
+      - "repo.json"
+      - ".github/workflows/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: unifiedstream-index-sync
+  cancel-in-progress: false
+
+jobs:
+  build-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Entertainment and Live TV indexes
+        run: python3 scripts/build_index.py
+      - name: Publish generated indexes
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: builds
+          publish_dir: ./builds
+          force_orphan: true
