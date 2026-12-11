@@ -15,7 +15,6 @@ import com.lagradost.cloudstream3.newMovieSearchResponse
 import com.lagradost.cloudstream3.utils.ExtractorLink
 import com.lagradost.cloudstream3.utils.StringUtils.encodeUri
 import com.lagradost.cloudstream3.utils.newExtractorLink
-import com.manmeet.unifiedstream.core.ContentCategory
 import com.manmeet.unifiedstream.core.ProviderAdapter
 import com.manmeet.unifiedstream.core.ProviderConfig
 import com.manmeet.unifiedstream.core.SearchCoordinator
