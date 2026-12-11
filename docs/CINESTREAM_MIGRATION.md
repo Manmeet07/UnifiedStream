@@ -1,46 +1,56 @@
-# UnifiedStream — CineStream-based migration plan
+# UnifiedStream — CineStream-based migration
 
 ## Status
 
-This branch is the migration workspace. The existing `main`, `builds`, and `kotlin-core` branches remain untouched.
-
-The intended foundation is the CineStream module in [SaurabhKaperwan/CSX](https://github.com/SaurabhKaperwan/CSX/tree/master/CineStream), distributed under GPL-3.0-or-later according to the upstream repository. Preserve its copyright notices, attribution, and corresponding-source obligations in any derivative distribution.
+The `cinestream-foundation` branch now references CineStream source as a pinned Git submodule and wires its Kotlin source into the single UnifiedStream module. The source has not yet passed a CI build or device test. The existing `main`, `builds`, and `kotlin-core` branches remain untouched.
 
 ## Target architecture
 
-- **Metadata/discovery:** retain CineStream's TMDB-backed metadata flow and its existing Simkl integration where credentials and upstream services are available.
-- **Provider execution:** retain the provider registry pattern; every provider gets a stable key, display name, supported media types, enable/disable state, and a bounded execution path.
-- **Source adapters:** port source implementations from Phisher, CSX, and CNC Verse only when source code and licence terms permit. A `plugins.json` entry is only install metadata and is not an implementation that can be linked into another plugin.
-- **Extractors:** reuse compatible extractor code with attribution and deduplicate extractor registrations.
-- **Live TV:** implement as a separate provider group and home-page section; do not mix channel entries into movie/series metadata.
-- **TV performance:** default to bounded concurrency, avoid parallel fan-out across every provider, lazy-load artwork/details, and keep provider settings granular.
+- **Metadata/discovery:** CineStream, Simkl and TMDB APIs, with TMDB-backed posters, backdrops, ratings, genres, cast, trailers, recommendations, IMDb IDs, and season/episode details.
+- **Provider execution:** preserve CineStream's provider registry and settings UI.
+- **Source adapters:** port additional source implementations only when source code and licence terms permit. A `plugins.json` entry is install metadata, not Kotlin source.
+- **Extractors:** register CineStream's extractor handlers in the same package.
+- **Live TV:** add as a separate provider group; it is not merged yet.
+- **TV performance:** bounded concurrency, lazy metadata loading, granular provider settings, and failure isolation remain acceptance criteria.
 
-## Integration rules
+## What has been implemented on this branch
 
-1. Keep a source/provenance record for each imported adapter.
-2. Do not copy API keys, user tokens, cookies, or private credentials from upstream repositories.
-3. Make optional integrations fail gracefully when a key or service is unavailable.
-4. Normalize results by stable IDs (IMDb/TMDB/TVDB/MAL/Anilist where available), then title/year as a fallback.
-5. Never merge providers merely because their display names match; use stable source IDs and explicit compatibility checks.
-6. Keep the build manual-only until the migrated extension passes compilation and device testing.
+1. Added `vendor/CSX` as a Git submodule pinned to CSX commit `13903aa1c788a5cdd725b88d38bf2b9c1565a134`.
+2. Added a UnifiedStream registration adapter so the CineStream APIs, provider settings, and extractors are registered from the single UnifiedStream plugin entry point.
+3. Wired the CineStream Kotlin source directory into the UnifiedStream module and excluded the upstream standalone plugin entry-point source file.
+4. Aligned the Android Gradle Plugin, Kotlin, CloudStream Gradle plugin, Gradle wrapper, and compile SDK with the pinned CSX build.
+5. Made all six upstream build-time API values optional and supplied them only through Gradle properties/environment variables.
+6. Kept the extension build workflow manual-only and enabled recursive submodule checkout.
+7. Added third-party GPL attribution in `THIRD_PARTY_NOTICES.md`.
 
-## Source repositories
+## API credentials
 
-- CineStream foundation: https://github.com/SaurabhKaperwan/CSX/tree/master/CineStream
-- Phisher extensions: https://github.com/phisher98/cloudstream-extensions-phisher
-- CSX / Megix extensions: https://github.com/SaurabhKaperwan/CSX
-- CNC Verse: https://github.com/NivinCNC/CNCVerse-Cloud-Stream-Extension
+The following optional GitHub Actions secrets can be configured in the repository settings:
 
-## Milestones
+- `TMDB_KEY`
+- `SIMKL_API`
+- `CASTLE_KEY`
+- `MOVIEBLAST_TOKEN`
+- `MOVIEBLAST_API`
+- `MOVIEBLAST_KEY`
 
-- [ ] Pin and audit the CineStream baseline, licence, build toolchain, and required configuration.
-- [ ] Make the CineStream baseline build as the UnifiedStream package without changing provider behavior.
-- [ ] Preserve metadata, discovery, settings, and extractor behavior.
-- [ ] Port and test compatible source adapters one family at a time.
-- [ ] Add a separate Live TV provider group.
-- [ ] Add source health reporting and duplicate normalization.
-- [ ] Test on CloudStream 4.9.1 and a low-memory Android TV device before release.
+Without `TMDB_KEY` or `SIMKL_API`, the respective API provider is not registered. The extension should still be buildable with blank values, but this must be confirmed by CI.
 
-## Important distinction
+## Licensing
 
-The current catalogue aggregator can continue to publish upstream plugin indexes, but it does not turn those separate plugins into one Kotlin extension. A true single-package build requires source-level integration and testing; this document does not claim that integration is already complete.
+CineStream is stated by its upstream README to be GPL-3.0-or-later. Keep the submodule pinned, retain its source notices, and meet corresponding-source obligations when distributing the derivative package. See `THIRD_PARTY_NOTICES.md`.
+
+## Acceptance sequence
+
+- [ ] Manual CI build succeeds and produces exactly one UnifiedStream `.cs3` package.
+- [ ] Confirm only one plugin entry point is packaged.
+- [ ] Confirm CineStream settings open and metadata search/details work.
+- [ ] Confirm playback/extractor registration.
+- [ ] Test on CloudStream 4.9.1 and an Android TV device.
+- [ ] Audit and port selected Phisher/CNC source adapters.
+- [ ] Add a separate Live TV registry and UI section.
+- [ ] Add performance and duplicate-normalization tests.
+
+## Workflow policy
+
+The extension build remains `workflow_dispatch` only. No build is automatically triggered on push or commit. This branch has not yet been built by Actions.
