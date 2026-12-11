@@ -15,7 +15,6 @@ import com.manmeet.unifiedstream.core.SearchCoordinator
 /** CloudStream-facing entry point for all UnifiedStream provider adapters. */
 class UnifiedStreamProvider : MainAPI() {
     override var name = "UnifiedStream"
-    override var mainUrl = "https://github.com/Manmeet07/UnifiedStream"
     override var lang = "en"
     override val hasMainPage = false
     override val hasQuickSearch = false
