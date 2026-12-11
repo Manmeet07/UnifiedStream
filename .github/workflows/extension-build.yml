@@ -22,13 +22,16 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.12'
-      - name: Build CloudStream package
-        run: gradle :extension:make --no-daemon
-      - name: Prepare repository package and manifest
+      - name: Build CloudStream package and compatibility JAR
+        run: gradle :extension:make :extension:ensureJarCompatibility --no-daemon
+      - name: Prepare repository package and complete manifest
         run: |
           mkdir -p publish
           cp extension/build/extension.cs3 publish/UnifiedStream.cs3
-          python3 scripts/build_extension_manifest.py publish/UnifiedStream.cs3 publish/plugins.json
+          JAR_FILE="$(find extension/build -maxdepth 1 -type f -name '*.jar' -print -quit)"
+          test -n "$JAR_FILE"
+          cp "$JAR_FILE" publish/UnifiedStream.jar
+          python3 scripts/build_extension_manifest.py publish/UnifiedStream.cs3 publish/UnifiedStream.jar publish/plugins.json
       - name: Publish installable extension repository
         uses: peaceiris/actions-gh-pages@v4
         with:
@@ -40,4 +43,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: unifiedstream-cs3
-          path: extension/build/extension.cs3
+          path: |
+            extension/build/extension.cs3
+            extension/build/*.jar
