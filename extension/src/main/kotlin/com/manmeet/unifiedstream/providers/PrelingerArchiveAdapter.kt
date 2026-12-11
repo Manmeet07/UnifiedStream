@@ -28,7 +28,7 @@ class PrelingerArchiveAdapter : ProviderAdapter {
             .replace(Regex("\\s+"), " ")
         if (safeQuery.isBlank()) return emptyList()
 
-        val archiveQuery = "collection:prelinger AND mediatype:movies AND licenseurl:* AND title:(\\\"$safeQuery\\\")"
+        val archiveQuery = "collection:prelinger AND mediatype:movies AND licenseurl:* AND title:(\"$safeQuery\")"
         val url = "$BASE_URL/advancedsearch.php?q=${archiveQuery.encodeUri()}" +
             "&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=year&fl%5B%5D=licenseurl" +
             "&rows=30&page=1&output=json"
