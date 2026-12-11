@@ -4,13 +4,6 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "17 */6 * * *"
-  push:
-    branches: [main]
-    paths:
-      - "sources.json"
-      - "scripts/**"
-      - "repo.json"
-      - ".github/workflows/**"
 
 permissions:
   contents: write
@@ -23,13 +16,35 @@ jobs:
   build-index:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Build Entertainment and Live TV indexes
-        run: python3 scripts/build_index.py
-      - name: Publish generated indexes
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Checkout source
+        uses: actions/checkout@v4
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: builds
-          publish_dir: ./builds
-          force_orphan: true
+          path: src
+
+      - name: Checkout published builds
+        uses: actions/checkout@v4
+        with:
+          ref: builds
+          path: published
+
+      - name: Build combined and filtered plugin indexes
+        run: |
+          python3 src/scripts/build_index.py src/build-output
+          cp src/build-output/plugins.json published/plugins.json
+          mkdir -p published/entertainment published/live-tv
+          cp src/build-output/entertainment/plugins.json published/entertainment/plugins.json
+          cp src/build-output/live-tv/plugins.json published/live-tv/plugins.json
+          cp src/build-output/build-report.json published/build-report.json
+
+      - name: Publish indexes without deleting extension packages
+        working-directory: published
+        run: |
+          git config user.email "actions@github.com"
+          git config user.name "GitHub Actions"
+          git add plugins.json entertainment/plugins.json live-tv/plugins.json build-report.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update combined UnifiedStream catalogues"
+            git push origin builds
+          else
+            echo "No catalogue changes to publish"
+          fi
