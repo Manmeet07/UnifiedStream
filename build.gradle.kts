@@ -29,10 +29,11 @@ subprojects {
     }
 
     extensions.configure<com.android.build.gradle.LibraryExtension>("android") {
-        compileSdk = 36
+        namespace = "com.manmeet.unifiedstream"
+        compileSdk = 37
         defaultConfig {
             minSdk = 24
-            targetSdk = 28
+            targetSdk = 36
         }
         compileOptions {
             sourceCompatibility = JavaVersion.VERSION_17
