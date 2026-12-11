@@ -1,0 +1,9 @@
+{
+  "sources_configured": 3,
+  "sources_failed": [],
+  "entertainment_plugins": 121,
+  "live_tv_plugins": 18,
+  "duplicates_removed_entertainment": 6,
+  "duplicates_removed_live_tv": 0,
+  "classification_note": "Live TV is detected from explicit tvTypes metadata; mixed-capability plugins are included in both lists."
+}
