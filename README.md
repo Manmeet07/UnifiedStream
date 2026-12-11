@@ -1,36 +1,49 @@
 # UnifiedStream
 
-One GitHub project publishing two CloudStream catalogues:
+UnifiedStream is being developed in two stages:
 
-1. **UnifiedStream — Entertainment:** Movies, TV shows, anime and Asian dramas.
-2. **UnifiedStream — Live TV:** TV channels and live feeds.
+1. **Current published catalogues** on the production branches aggregate upstream CloudStream plugin indexes from Phisher, CSX/Megix, and CNC Verse.
+2. **Single-package migration** on the isolated `cinestream-foundation` branch uses CineStream as a Kotlin foundation and registers its metadata APIs and extractors from one UnifiedStream plugin entry point.
 
-Both catalogues aggregate plugin indexes from Phisher, Megix / CSX and CNC Verse.
+## Production catalogue
 
-## How it works
+The existing `main` / `builds` catalogue flow remains unchanged. It publishes separate Entertainment and Live TV indexes and preserves upstream plugin packages. The index merger does not combine provider source code.
 
-- GitHub Actions checks upstream indexes every six hours.
-- `scripts/build_index.py` downloads each upstream `plugins.json`.
-- Plugin entries are deduplicated by case-insensitive `internalName`.
-- Highest numeric version wins; source priority breaks ties (Phisher, then Megix, then CNC).
-- Live TV classification uses explicit `tvTypes` metadata (`Live`, `Live TV`, `IPTV`, etc.).
-- Mixed-capability plugins appear in both catalogues.
-- Generated indexes are published to the `builds` branch.
+## CineStream foundation branch
 
-Plugins without an explicit Live TV type remain in Entertainment rather than being guessed to be live sources. Review `builds/build-report.json` and upstream metadata if a provider is missing from Live TV.
+The `cinestream-foundation` branch currently:
 
-## Setup
+- Pins the CineStream source as a Git submodule at CSX commit `13903aa1c788a5cdd725b88d38bf2b9c1565a134`.
+- Wires CineStream, Simkl, TMDB, provider settings, and extractor registrations into one UnifiedStream plugin module.
+- Keeps TMDB and Simkl integrations disabled when their API keys are not configured.
+- Uses the CSX-compatible Android Gradle Plugin, Kotlin, CloudStream Gradle plugin, and Gradle wrapper versions.
+- Keeps the build workflow manual-only.
 
-1. Enable GitHub Actions and allow workflow write access if repository policy requires it.
-2. Run **Actions → Sync UnifiedStream catalogues → Run workflow**.
-3. Add this manifest in CloudStream:
+**This branch is experimental and has not yet passed a GitHub Actions build or CloudStream device test.** It is not published to the production `builds` branch.
 
-   `https://raw.githubusercontent.com/Manmeet07/UnifiedStream/refs/heads/main/repo.json`
+### Build the migration branch
 
-## Important: aggregator vs multi-provider extension
+Clone with the CineStream submodule:
 
-These are two separately indexed plugin catalogues, not compiled Kotlin providers. The project preserves upstream extension packages and URLs. A true single multi-provider extension needs separately implemented, compatible Kotlin adapters and permission/licence review. The index merger does not merge scraper code or force providers to run in parallel.
+```bash
+git clone --recurse-submodules --branch cinestream-foundation https://github.com/Manmeet07/UnifiedStream.git
+cd UnifiedStream
+./gradlew make makePluginsJson --no-daemon
+```
 
-## Updating sources
+Optional values may be supplied as environment variables or Gradle properties:
 
-Edit `sources.json` to change upstream plugin-list URLs or priorities. The scheduled workflow refreshes indexes every six hours; manual workflow dispatch is also available.
+- `TMDB_KEY`
+- `SIMKL_API`
+- `CASTLE_KEY`
+- `MOVIEBLAST_TOKEN`
+- `MOVIEBLAST_API`
+- `MOVIEBLAST_KEY`
+
+Do not commit API keys or tokens. For CI, configure them as repository Actions secrets. Missing keys default to empty; TMDB and Simkl APIs are skipped until configured.
+
+See [docs/BUILDING.md](docs/BUILDING.md), [docs/CINESTREAM_MIGRATION.md](docs/CINESTREAM_MIGRATION.md), and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Licensing
+
+The CineStream submodule is stated by its upstream README to be GPL-3.0-or-later. The full licence text is included at `licenses/GPL-3.0-or-later.txt`. Preserve upstream attribution and comply with the corresponding-source requirements when distributing a derivative package.
