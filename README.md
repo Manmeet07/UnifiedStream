@@ -28,7 +28,7 @@ Clone with the CineStream submodule:
 ```bash
 git clone --recurse-submodules --branch cinestream-foundation https://github.com/Manmeet07/UnifiedStream.git
 cd UnifiedStream
-./gradlew make makePluginsJson --no-daemon
+gradle make makePluginsJson --no-daemon
 ```
 
 Optional values may be supplied as environment variables or Gradle properties:
