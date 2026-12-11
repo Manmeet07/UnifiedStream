@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -24,7 +24,20 @@ jobs:
           gradle-version: '8.12'
       - name: Build CloudStream package
         run: gradle :extension:make --no-daemon
-      - uses: actions/upload-artifact@v4
+      - name: Prepare repository package and manifest
+        run: |
+          mkdir -p publish
+          cp extension/build/extension.cs3 publish/UnifiedStream.cs3
+          python3 scripts/build_extension_manifest.py publish/UnifiedStream.cs3 publish/plugins.json
+      - name: Publish installable extension repository
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: extension-releases
+          publish_dir: ./publish
+          force_orphan: true
+      - name: Upload build artifact for backup
+        uses: actions/upload-artifact@v4
         with:
           name: unifiedstream-cs3
           path: extension/build/extension.cs3
