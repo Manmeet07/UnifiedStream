@@ -1,0 +1,30 @@
+name: Extension build
+
+# Deliberately manual-only: pushes and commits do not start builds.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK platform
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12'
+      - name: Build CloudStream package
+        run: gradle :extension:make --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unifiedstream-cs3
+          path: extension/build/extension.cs3
