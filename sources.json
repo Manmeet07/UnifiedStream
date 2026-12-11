@@ -1,22 +1,7 @@
 {
   "sources": [
-    {
-      "id": "phisher",
-      "name": "Phisher",
-      "plugins": "https://raw.githubusercontent.com/phisher98/cloudstream-extensions-phisher/refs/heads/builds/plugins.json",
-      "priority": 1
-    },
-    {
-      "id": "megix",
-      "name": "Megix / CSX",
-      "plugins": "https://raw.githubusercontent.com/SaurabhKaperwan/CSX/builds/plugins.json",
-      "priority": 2
-    },
-    {
-      "id": "cnc",
-      "name": "CNC Verse",
-      "plugins": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/plugins.json",
-      "priority": 3
-    }
+    {"id":"phisher","name":"Phisher","plugins":"https://raw.githubusercontent.com/phisher98/cloudstream-extensions-phisher/refs/heads/builds/plugins.json","priority":1},
+    {"id":"megix","name":"Megix / CSX","plugins":"https://raw.githubusercontent.com/SaurabhKaperwan/CSX/builds/plugins.json","priority":2},
+    {"id":"cnc","name":"CNC Verse","plugins":"https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/plugins.json","priority":3}
   ]
 }
