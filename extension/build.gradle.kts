@@ -13,12 +13,12 @@ android {
     }
 
     defaultConfig {
-        buildConfigField("String", "SIMKL_API", "\"\${buildConfigValue("SIMKL_API")}\"")
-        buildConfigField("String", "TMDB_KEY", "\"\${buildConfigValue("TMDB_KEY")}\"")
-        buildConfigField("String", "CASTLE_KEY", "\"\${buildConfigValue("CASTLE_KEY")}\"")
-        buildConfigField("String", "MOVIEBLAST_TOKEN", "\"\${buildConfigValue("MOVIEBLAST_TOKEN")}\"")
-        buildConfigField("String", "MOVIEBLAST_API", "\"\${buildConfigValue("MOVIEBLAST_API")}\"")
-        buildConfigField("String", "MOVIEBLAST_KEY", "\"\${buildConfigValue("MOVIEBLAST_KEY")}\"")
+        buildConfigField("String", "SIMKL_API", "\"${buildConfigValue("SIMKL_API")}\"")
+        buildConfigField("String", "TMDB_KEY", "\"${buildConfigValue("TMDB_KEY")}\"")
+        buildConfigField("String", "CASTLE_KEY", "\"${buildConfigValue("CASTLE_KEY")}\"")
+        buildConfigField("String", "MOVIEBLAST_TOKEN", "\"${buildConfigValue("MOVIEBLAST_TOKEN")}\"")
+        buildConfigField("String", "MOVIEBLAST_API", "\"${buildConfigValue("MOVIEBLAST_API")}\"")
+        buildConfigField("String", "MOVIEBLAST_KEY", "\"${buildConfigValue("MOVIEBLAST_KEY")}\"")
     }
 
     sourceSets {
